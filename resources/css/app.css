@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+@theme {
+  --color-brand: #1e6b52;
+  --color-brand-d: #163f32;
+  --color-brand-lt: #e8f5f0;
+  --color-brand-md: #2d8a68;
+  --color-accent: #c8f567;
+  --color-surface: #f5f6fa;
+
+  --font-sans: 'DM Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+      'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --animate-slide-in: slideIn 0.3s ease both;
+
+  @keyframes slideIn {
+    0% {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
