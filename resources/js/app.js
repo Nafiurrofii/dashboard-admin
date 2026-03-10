@@ -28,6 +28,17 @@ document.addEventListener("click", function (event) {
 
 });
 
+document.addEventListener("click", function (event) {
+    const dropdowns = document.querySelectorAll(".dropdown-wrapper");
+    dropdowns.forEach(function(wrapper){
+        const dropdown = wrapper.querySelector(".dropdown-menu");
+        if (!wrapper.contains(event.target)) {
+            dropdown.classList.add("hidden");
+        }
+    });
+});
+
+
 
 /* ── Dropdown toggle ── */
 window.toggleSub = function(subId, chevronId) {
