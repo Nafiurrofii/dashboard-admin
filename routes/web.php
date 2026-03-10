@@ -38,4 +38,15 @@ Route::get('/dashboard/pages', function () {
     return view('dashboard.pages.index');
 });
 
+// Settings
+Route::get('/dashboard/settings/sliders', function () {
+    return view('dashboard.settings.sliders');
+});
 
+Route::get('/dashboard/settings/profile', function () {
+    return view('dashboard.settings.profile');
+});
+
+Route::get('/dashboard/settings/recommended-products', function () {
+    return view('dashboard.settings.recommendedProducts');
+});
