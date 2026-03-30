@@ -34,12 +34,14 @@
 </div>
 
 <!-- Add Button -->
-<button class="bg-[#1e6b52] text-white font-semibold text-sm px-5 py-2.5 rounded-xl flex items-center gap-2 hover:opacity-90 transition-opacity">
+<a 
+    href="{{ url('/dashboard/ecommerce/brands/create') }}"
+    class="bg-[#1e6b52] text-white font-semibold text-sm px-5 py-2.5 rounded-xl flex items-center gap-2 hover:opacity-90 transition-opacity">
     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
     <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
     </svg>
     Add Brand
-</button>
+</a>
 </div>
 
 <!-- ── TABLE CARD ── -->

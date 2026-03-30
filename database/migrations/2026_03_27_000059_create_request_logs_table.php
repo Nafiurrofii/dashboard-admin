@@ -1,0 +1,26 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('request_logs', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->integer('status_code')->nullable();
+            $table->string('url', 191)->nullable();
+            $table->unsignedInteger('count')->default(0);
+            $table->string('user_id', 191)->nullable();
+            $table->text('referrer')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('request_logs');
+    }
+};

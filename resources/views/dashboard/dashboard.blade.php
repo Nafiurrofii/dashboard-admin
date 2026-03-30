@@ -11,9 +11,14 @@
 /* ═══════════════════════════════════════════════════════════════════
    ✏️  DATA SOURCE
    ═══════════════════════════════════════════════════════════════════ */
+const getUser = () => { try { return JSON.parse(localStorage.getItem('jwt_user') || '{}'); } catch(e) { return {}; } };
+const userGreetName = () => {
+  const u = getUser();
+  return u.first_name || u.username || 'Admin';
+};
 const DATA = {
-  header: { greeting: 'Good Afternoon Cameron ☀️', yearOptions: [2026, 2025, 2024], selectedYear: 2026 },
-  banner: { label: 'Update', date: 'Nov 28th, 2024', message: 'Sales revenue increased', highlight: '40% in 1 week', btnLabel: 'View all orders →' },
+  header: { greeting: `Good ${(new Date().getHours()<12 ? 'Morning' : new Date().getHours()<18 ? 'Afternoon' : 'Evening')} ${userGreetName()} ☀️`, yearOptions: [2026, 2025, 2024], selectedYear: 2026 },
+  banner: { label: 'Update', date: '10 Maret 2026', message: 'Sales revenue increased', highlight: '40% in 1 week', btnLabel: 'View all orders →' },
   totalSales: {
     title: 'Total Sales', value: '$12,450.00', changePct: '+22%', changeDir: 'up', compareLabel: 'compared to last year', yearOptions: [2026, 2025, 2024],
     channels: [

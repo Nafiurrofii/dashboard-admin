@@ -169,5 +169,72 @@
             });
         });
     </script>
+    <!-- ── JWT Auth: Guard + User Display + Logout ── -->
+    <script>
+        (function () {
+            const token = localStorage.getItem('jwt_token');
+
+            // 1. Guard: tidak ada token → redirect login
+            if (!token) {
+                alert("Anda harus login terlebih dahulu");
+                window.location.replace('/login');
+                return;
+            }
+
+            // 2. Tampilkan data user dari localStorage (instant, tanpa request)
+            function renderUser() {
+                try {
+                    const user = JSON.parse(localStorage.getItem('jwt_user') || '{}');
+                    const name  = [user.first_name, user.last_name].filter(Boolean).join(' ') || user.username || 'Admin';
+                    const email = user.email || '—';
+                    const initial = (user.first_name || user.username || 'A')[0].toUpperCase();
+
+                    const nameEl     = document.getElementById('dropUserName');
+                    const emailEl    = document.getElementById('dropUserEmail');
+                    const avatarEl   = document.getElementById('userAvatarBg');
+
+                    if (nameEl)   nameEl.textContent   = name;
+                    if (emailEl)  emailEl.textContent  = email;
+                    if (avatarEl) avatarEl.textContent  = initial;
+                } catch (e) { /* silent */ }
+            }
+            renderUser();
+
+            // 3. Refresh user data dari /api/me (untuk memastikan data up-to-date)
+            fetch('/api/me', {
+                method: 'POST',
+                headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/json' }
+            }).then(res => {
+                if (res.status === 401) {
+                    // Token kedaluwarsa / tidak valid
+                    localStorage.removeItem('jwt_token');
+                    localStorage.removeItem('jwt_user');
+                    window.location.replace('/login');
+                    return;
+                }
+                return res.json();
+            }).then(user => {
+                if (!user) return;
+                localStorage.setItem('jwt_user', JSON.stringify(user));
+                renderUser(); // update tampilan dengan data terbaru
+            }).catch(() => { /* offline — biarkan data lokal saja */ });
+        })();
+
+        // 4. Fungsi Logout — dipanggil dari tombol di topbar
+        window.handleLogout = async function () {
+            const token = localStorage.getItem('jwt_token');
+            try {
+                // Kirim request logout ke server (invalidate token di blacklist)
+                await fetch('/api/logout', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/json' }
+                });
+            } catch (e) { /* tetap logout meski request gagal */ }
+
+            localStorage.removeItem('jwt_token');
+            localStorage.removeItem('jwt_user');
+            window.location.replace('/login');
+        };
+    </script>
 </body>
 </html>

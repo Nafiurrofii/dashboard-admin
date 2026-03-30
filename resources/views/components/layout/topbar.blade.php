@@ -98,16 +98,17 @@
         title="Account"
         class="w-9 h-9 rounded-full overflow-hidden border-2 border-gray-200 dark:border-gray-700
                hover:border-green-400 dark:hover:border-green-500 transition-colors cursor-pointer flex-shrink-0">
-        <div class="w-full h-full bg-gradient-to-br from-green-600 to-teal-700
-                    flex items-center justify-center text-white font-bold text-sm">C</div>
+        <div id="userAvatarBg" class="w-full h-full bg-gradient-to-br from-green-600 to-teal-700
+                    flex items-center justify-center text-white font-bold text-sm"
+             id="userAvatarInitial">A</div>
       </button>
       <!-- User dropdown -->
       <div id="userDrop"
         class="hidden drop-anim absolute right-0 top-11 w-52 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700
                rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,.10)] overflow-hidden z-50">
         <div class="px-4 py-4 border-b border-gray-50 dark:border-gray-700">
-          <p class="font-semibold text-gray-800 dark:text-gray-100 text-sm">Cameron</p>
-          <p class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">cameron@example.com</p>
+          <p id="dropUserName" class="font-semibold text-gray-800 dark:text-gray-100 text-sm">Admin</p>
+          <p id="dropUserEmail" class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">—</p>
         </div>
         <div class="py-1">
           <a href="#" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
@@ -118,9 +119,10 @@
           </a>
         </div>
         <div class="py-1 border-t border-gray-50 dark:border-gray-700">
-          <a href="#" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+          <button onclick="handleLogout()"
+            class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
             Logout
-          </a>
+          </button>
         </div>
       </div>
     </div>

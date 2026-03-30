@@ -8,13 +8,10 @@
         class="flex items-center gap-3 px-5 py-5 border-b border-gray-100 dark:border-gray-800">
         <div
             class="w-9 h-9 rounded-full bg-[#1a2332] flex items-center justify-center flex-shrink-0">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <circle cx="10" cy="10" r="7" stroke="#c8f2df" stroke-width="1.8"/>
-                <circle cx="10" cy="10" r="3" fill="#c8f2df"/>
-            </svg>
+            <img src="{{ asset('images/logo-gudang-grosiran.png') }}" alt="Logo">
         </div>
         <span
-            class="text-[20px] font-bold text-[#1a2332] dark:text-gray-100 tracking-tight">NiceDash</span>
+            class="text-[20px] font-bold text-[#1a2332] dark:text-gray-100 tracking-tight">Gudang Grosiran</span>
     </div>
 
     <!-- ── SCROLLABLE NAV ── -->
@@ -95,9 +92,9 @@
                     <circle cx="12" cy="12" r="1"/>
                 </svg>Orders</a>
             <a
-                href="{{ url('/dashboard/ecommerce/product') }}"
+                href="{{ url('/dashboard/ecommerce/products') }}"
                 class="nav-btn w-full flex items-center gap-3 pl-4 pr-3 py-2 mx-2 rounded-xl text-[13px] font-medium text-gray-500 hover:bg-brand-lt hover:text-brand transition-colors
-            {{ request()->is('dashboard/ecommerce/product')
+            {{ request()->is('dashboard/ecommerce/products')
                 ? 'bg-brand text-white'
                 : 'text-gray-600 hover:bg-brand-lt hover:text-brand'
             }}"
@@ -112,9 +109,9 @@
                     <circle cx="12" cy="12" r="1"/>
                 </svg>Products</a>
             <a
-                href="{{ url('/dashboard/ecommerce/category') }}"
+                href="{{ url('/dashboard/ecommerce/categories') }}"
                 class="nav-btn w-full flex items-center gap-3 pl-4 pr-3 py-2 mx-2 rounded-xl text-[13px] font-medium text-gray-500 hover:bg-brand-lt hover:text-brand transition-colors
-            {{ request()->is('dashboard/ecommerce/category')
+            {{ request()->is('dashboard/ecommerce/categories')
                 ? 'bg-brand text-white'
                 : 'text-gray-600 hover:bg-brand-lt hover:text-brand'
             }}"
@@ -129,10 +126,10 @@
                     <circle cx="12" cy="12" r="1"/>
                 </svg>Categories</a>
             <a
-                href="{{ url('/dashboard/ecommerce/brand') }}"
+                href="{{ url('/dashboard/ecommerce/brands') }}"
                 id="brand-link"
                 class="nav-btn w-full flex items-center gap-3 pl-4 pr-3 py-2 mx-2 rounded-xl text-[13px] font-medium text-gray-500 hover:bg-brand-lt hover:text-brand transition-colors
-            {{ request()->is('dashboard/ecommerce/brand')
+            {{ request()->is('dashboard/ecommerce/brands')
                 ? 'bg-brand text-white'
                 : 'text-gray-600 hover:bg-brand-lt hover:text-brand'
             }}"
@@ -147,10 +144,10 @@
                     <circle cx="12" cy="12" r="1"/>
                 </svg>Brands</a>
             <a
-                href="{{ url('/dashboard/ecommerce/tag') }}"
+                href="{{ url('/dashboard/ecommerce/tags') }}"
                 id="tag-link"
                 class="nav-btn w-full flex items-center gap-3 pl-4 pr-3 py-2 mx-2 rounded-xl text-[13px] font-medium text-gray-500 hover:bg-brand-lt hover:text-brand transition-colors
-            {{ request()->is('dashboard/ecommerce/tag')
+            {{ request()->is('dashboard/ecommerce/tags')
                 ? 'bg-brand text-white'
                 : 'text-gray-600 hover:bg-brand-lt hover:text-brand'
             }}"

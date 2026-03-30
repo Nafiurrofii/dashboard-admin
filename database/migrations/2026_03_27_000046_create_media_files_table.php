@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('media_files', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->foreignUuid('user_id')->index();
+            $table->string('name');
+            $table->string('alt')->nullable();
+            $table->foreignUuid('folder_id')->default(0);
+            $table->string('mime_type', 120);
+            $table->integer('size');
+            $table->string('url');
+            $table->text('options')->nullable();
+            $table->string('visibility')->default('public');
+            $table->timestamps();
+            $table->softDeletes();
+
+            $table->index(['folder_id', 'user_id', 'created_at']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('media_files');
+    }
+};

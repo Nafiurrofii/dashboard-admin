@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('options_translations', function (Blueprint $table) {
+            $table->string('lang_code');
+            $table->foreignUuid('options_id')->constrained('options')->cascadeOnDelete();
+            $table->string('name')->nullable();
+            $table->primary(['lang_code', 'options_id']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('options_translations');
+    }
+};

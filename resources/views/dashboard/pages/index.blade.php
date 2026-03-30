@@ -310,6 +310,10 @@
             </div>
         </div>
 
+        <!-- ROW 3 RESET -->
+        <button class="col-start-1 bg-[#1e6b52] border border-gray-300 text-white text-sm font-medium px-4 py-2.5 rounded-xl transition">
+            Search
+        </button>
 
         <!-- ROW 3 RESET -->
         <button class="col-start-2 border border-gray-300 text-gray-600 text-sm font-medium px-4 py-2.5 rounded-xl hover:bg-gray-100 transition">
@@ -317,16 +321,17 @@
         </button>
 
         <!-- ROW 3 BUTTON -->
-        <button class="bg-[#1e6b52] text-white font-semibold text-sm px-5 py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-[#185643] transition">
+        <a href="{{ url('/dashboard/pages/create') }}" class="bg-[#1e6b52] text-white font-semibold text-sm px-5 py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-[#185643] transition">
+            <button >
 
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.5">
-                <line x1="12" y1="5" x2="12" y2="19"/>
-                <line x1="5" y1="12" x2="19" y2="12"/>
-            </svg>
-
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+            </button>
             Add Data
-        </button>
+        </a>
 
     </div>
 
@@ -410,7 +415,6 @@
                     </td>
 
                     <!-- ACTION -->
-                    <!-- action -->
                     <td class="px-4 py-4 text-center">
                         <div class="flex items-center justify-center gap-1.5">
                             <!-- Edit -->

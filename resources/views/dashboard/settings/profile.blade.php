@@ -140,14 +140,14 @@
         <!-- First Name -->
         <div>
             <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">First Name</label>
-            <input type="text" value="David"
+            <input id="first_name" type="text" value=""
             class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-[#1e6b52] transition-colors bg-white"/>
         </div>
 
         <!-- Last Name -->
         <div>
             <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Last Name</label>
-            <input type="text" value="McMichael"
+            <input id="last_name" type="text" value=""
             class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-[#1e6b52] transition-colors bg-white"/>
         </div>
 
@@ -177,7 +177,7 @@
         <!-- Email -->
         <div>
             <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Email</label>
-            <input type="email" value="info@nicedash.com"
+            <input id="email" type="email" value=""
             class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-[#1e6b52] transition-colors bg-white"/>
         </div>
 
@@ -206,6 +206,86 @@
 
 </div>
 
+
+<script>
+(function () {
+    const token = localStorage.getItem('jwt_token');
+
+    // 1. Guard
+    if (!token) {
+        alert("Anda harus login terlebih dahulu");
+        window.location.replace('/login');
+        return;
+    }
+
+    // 2. Render user (topbar + profile)
+    function renderUser() {
+        try {
+            const user = JSON.parse(localStorage.getItem('jwt_user') || '{}');
+
+            const name  = user.name || user.username || 'Admin';
+            const email = user.email || '—';
+            const initial = (name || 'A')[0].toUpperCase();
+
+            // 🔹 TOPBAR
+            const nameEl   = document.getElementById('dropUserName');
+            const emailEl  = document.getElementById('dropUserEmail');
+            const avatarEl = document.getElementById('userAvatarBg');
+
+            if (nameEl)   nameEl.textContent  = name;
+            if (emailEl)  emailEl.textContent = email;
+            if (avatarEl) avatarEl.textContent = initial;
+
+            // 🔹 PROFILE PAGE (INI YANG BARU 🔥)
+            if (document.getElementById('first_name')) {
+                document.getElementById('first_name').value = user.name || '';
+            }
+
+            if (document.getElementById('email')) {
+                document.getElementById('email').value = user.email || '';
+            }
+
+            if (document.getElementById('username')) {
+                document.getElementById('username').value = user.username || '';
+            }
+
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    renderUser();
+
+    // 3. Sync ke server
+    fetch('/api/me', {
+        method: 'POST', // ✅ UBAH KE GET
+        headers: {
+            'Authorization': 'Bearer ' + token,
+            'Accept': 'application/json'
+        }
+    })
+    .then(res => {
+        if (res.status === 401) {
+            localStorage.removeItem('jwt_token');
+            localStorage.removeItem('jwt_user');
+            alert("Session habis, silakan login lagi");
+            window.location.replace('/login');
+            return;
+        }
+        return res.json();
+    })
+    .then(user => {
+        if (!user) return;
+
+        localStorage.setItem('jwt_user', JSON.stringify(user));
+        renderUser(); // update UI
+    })
+    .catch(() => {
+        console.log("Offline mode");
+    });
+
+})();
+</script>
 
 
 
